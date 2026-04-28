@@ -1,0 +1,68 @@
+examples:
+  - nl_prompt: How many active users are there?
+    sql: |
+      SELECT COUNT(*) AS active_user_count
+      FROM public.users
+      WHERE is_active = true
+        AND tenant_id = :tenant_id
+    sql_dialect: postgres
+    tags: [count, users, active]
+    difficulty: easy
+    is_active: true
+
+  - nl_prompt: Show me the 10 most recently signed-up users.
+    sql: |
+      SELECT id, full_name, email, created_at
+      FROM public.users
+      WHERE tenant_id = :tenant_id
+      ORDER BY created_at DESC
+      LIMIT 10
+    sql_dialect: postgres
+    tags: [users, recent, limit, order]
+    difficulty: easy
+    is_active: true
+
+  - nl_prompt: How many notifications were sent by channel in the last 30 days?
+    sql: |
+      SELECT channel, COUNT(*) AS sent_count
+      FROM public.notifications
+      WHERE tenant_id = :tenant_id
+        AND sent_at >= NOW() - INTERVAL '30 days'
+      GROUP BY channel
+      ORDER BY sent_count DESC
+    sql_dialect: postgres
+    tags: [notifications, aggregation, group-by, channel, time-filter]
+    difficulty: medium
+    is_active: true
+
+  - nl_prompt: What is the open rate for email notifications this month?
+    sql: |
+      SELECT
+        COUNT(*) FILTER (WHERE opened_at IS NOT NULL)::FLOAT
+        / NULLIF(COUNT(*), 0) AS open_rate,
+        COUNT(*) AS total_sent,
+        COUNT(*) FILTER (WHERE opened_at IS NOT NULL) AS total_opened
+      FROM public.notifications
+      WHERE tenant_id = :tenant_id
+        AND channel = 'email'
+        AND sent_at >= DATE_TRUNC('month', NOW())
+    sql_dialect: postgres
+    tags: [notifications, open-rate, email, ratio, date-trunc]
+    difficulty: medium
+    is_active: true
+
+  - nl_prompt: Which users have not logged in for more than 90 days?
+    sql: |
+      SELECT id, full_name, email, last_login_at
+      FROM public.users
+      WHERE tenant_id = :tenant_id
+        AND is_active = true
+        AND (
+          last_login_at IS NULL
+          OR last_login_at < NOW() - INTERVAL '90 days'
+        )
+      ORDER BY last_login_at ASC NULLS FIRST
+    sql_dialect: postgres
+    tags: [users, inactive, churn-risk, date-filter, null-handling]
+    difficulty: hard
+    is_active: true

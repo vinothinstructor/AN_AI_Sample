@@ -1,0 +1,70 @@
+tables:
+  - schema_name: analytics
+    table_name: orders
+    business_name: Orders
+    description: Records every customer purchase order.
+    tenant_scoped: true
+    is_active: true
+    columns:
+      - column_name: id
+        data_type: uuid
+        description: Unique order identifier.
+        synonyms: [order_id]
+        sample_values: ["uuid-1"]
+        is_sensitive: false
+        is_filter_required: false
+
+      - column_name: tenant_id
+        data_type: uuid
+        description: Tenant that owns this order.
+        synonyms: [org_id]
+        sample_values: ["tenant-uuid"]
+        is_sensitive: false
+        is_filter_required: true
+
+      - column_name: total_amount
+        data_type: numeric
+        description: Total monetary value of the order.
+        synonyms: [amount, revenue, order total]
+        sample_values: ["99.99", "250.00"]
+        is_sensitive: false
+        is_filter_required: false
+
+      - column_name: status
+        data_type: text
+        description: Current status of the order.
+        synonyms: [order status, state]
+        sample_values: [pending, completed, cancelled]
+        is_sensitive: false
+        is_filter_required: false
+
+  - schema_name: analytics
+    table_name: products
+    business_name: Products
+    description: Product catalogue.
+    tenant_scoped: true
+    is_active: true
+    columns:
+      - column_name: id
+        data_type: uuid
+        description: Unique product identifier.
+        synonyms: [product_id]
+        sample_values: ["uuid-prod-1"]
+        is_sensitive: false
+        is_filter_required: false
+
+      - column_name: tenant_id
+        data_type: uuid
+        description: Tenant that owns this product.
+        synonyms: [org_id]
+        sample_values: ["tenant-uuid"]
+        is_sensitive: false
+        is_filter_required: true
+
+      - column_name: name
+        data_type: text
+        description: Product display name.
+        synonyms: [product name, title]
+        sample_values: [Widget, Gadget]
+        is_sensitive: false
+        is_filter_required: false

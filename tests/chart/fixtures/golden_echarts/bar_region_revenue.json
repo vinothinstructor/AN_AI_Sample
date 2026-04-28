@@ -1,0 +1,19 @@
+{
+  "color": ["#5470c6", "#91cc75", "#fac858", "#ee6666", "#73c0de", "#3ba272", "#fc8452", "#9a60b4"],
+  "textStyle": {"fontFamily": "var(--ai-chart-font)"},
+  "animation": false,
+  "grid": {"containLabel": true, "left": "3%", "right": "4%", "bottom": "3%", "top": "10%"},
+  "title": {"text": "Revenue by Region"},
+  "tooltip": {"trigger": "axis"},
+  "legend": {"show": false, "bottom": 0},
+  "xAxis": {"type": "category", "data": ["North", "South", "East"]},
+  "yAxis": {"type": "value"},
+  "series": [
+    {
+      "type": "bar",
+      "name": "revenue",
+      "data": [1200, 950, 1500],
+      "label": {"show": true, "position": "top"}
+    }
+  ]
+}

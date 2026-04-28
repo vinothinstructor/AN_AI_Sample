@@ -1,0 +1,28 @@
+examples:
+  - nl_prompt: How many completed orders are there?
+    sql: |
+      SELECT COUNT(*) FROM analytics.orders
+      WHERE tenant_id = :tenant_id AND status = 'completed'
+    sql_dialect: postgres
+    tags: [count, orders]
+    difficulty: easy
+    is_active: true
+
+  - nl_prompt: What is the total revenue this month?
+    sql: |
+      SELECT SUM(total_amount) FROM analytics.orders
+      WHERE tenant_id = :tenant_id
+        AND created_at >= DATE_TRUNC('month', NOW())
+    sql_dialect: postgres
+    tags: [revenue, sum, time-filter]
+    difficulty: medium
+    is_active: true
+
+  - nl_prompt: List all products for a tenant.
+    sql: |
+      SELECT id, name FROM analytics.products
+      WHERE tenant_id = :tenant_id ORDER BY name
+    sql_dialect: postgres
+    tags: [products, list]
+    difficulty: easy
+    is_active: true

@@ -1,0 +1,15 @@
+## User question
+
+{user_question}
+
+## Result schema
+
+| Column | Type | Example values |
+|--------|------|----------------|
+{schema_table}
+
+## Sample rows ({sample_row_count} of {total_row_count} total{truncated_note})
+
+{sample_rows_markdown}
+
+{override_instruction}{sql_assumptions_section}Choose the most appropriate chart type and field mapping for the data above.

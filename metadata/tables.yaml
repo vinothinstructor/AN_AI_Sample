@@ -1,0 +1,146 @@
+tables:
+  - schema_name: public
+    table_name: users
+    business_name: Users
+    description: >
+      Core user accounts. One row per registered user. Contains identity,
+      authentication state, and tenant assignment.
+    tenant_scoped: true
+    is_active: true
+    columns:
+      - column_name: id
+        data_type: uuid
+        description: Unique identifier for the user (primary key).
+        synonyms: [user_id, uid, user key]
+        sample_values: ["a1b2c3d4-e5f6-7890-abcd-ef1234567890"]
+        is_sensitive: false
+        is_filter_required: false
+
+      - column_name: tenant_id
+        data_type: uuid
+        description: Foreign key to the tenant this user belongs to.
+        synonyms: [org_id, organisation_id, organization_id, tenant]
+        sample_values: ["d4e5f6a7-b8c9-0123-def0-123456789abc"]
+        is_sensitive: false
+        is_filter_required: true
+
+      - column_name: email
+        data_type: text
+        description: User's email address. Unique within a tenant.
+        synonyms: [email address, login, username]
+        sample_values: ["alice@example.com", "bob@acme.io"]
+        is_sensitive: true
+        is_filter_required: false
+
+      - column_name: full_name
+        data_type: text
+        description: User's display name.
+        synonyms: [name, display name, user name, person name]
+        sample_values: ["Alice Smith", "Bob Jones"]
+        is_sensitive: true
+        is_filter_required: false
+
+      - column_name: role
+        data_type: text
+        description: Access role granted to the user within their tenant.
+        synonyms: [permission, access level, user role]
+        sample_values: [admin, viewer, editor]
+        is_sensitive: false
+        is_filter_required: false
+
+      - column_name: is_active
+        data_type: boolean
+        description: Whether the user account is active (not deactivated or deleted).
+        synonyms: [active, enabled, status]
+        sample_values: ["true", "false"]
+        is_sensitive: false
+        is_filter_required: false
+
+      - column_name: created_at
+        data_type: timestamptz
+        description: Timestamp when the user account was created.
+        synonyms: [signup date, registration date, created date, joined at]
+        sample_values: ["2024-01-15T09:23:00Z", "2024-06-30T14:00:00Z"]
+        is_sensitive: false
+        is_filter_required: false
+
+      - column_name: last_login_at
+        data_type: timestamptz
+        description: Timestamp of the user's most recent successful login.
+        synonyms: [last seen, last active, recent login]
+        sample_values: ["2025-03-01T08:45:00Z", "2025-04-10T17:30:00Z"]
+        is_sensitive: false
+        is_filter_required: false
+
+  - schema_name: public
+    table_name: notifications
+    business_name: Notifications
+    description: >
+      Outbound notification records. Tracks every notification sent or
+      scheduled for a user (email, push, in-app).
+    tenant_scoped: true
+    is_active: true
+    columns:
+      - column_name: id
+        data_type: uuid
+        description: Unique identifier for the notification (primary key).
+        synonyms: [notification_id, notif_id]
+        sample_values: ["f1e2d3c4-b5a6-7890-fedc-ba9876543210"]
+        is_sensitive: false
+        is_filter_required: false
+
+      - column_name: tenant_id
+        data_type: uuid
+        description: Foreign key to the tenant that owns this notification.
+        synonyms: [org_id, organisation_id, organization_id, tenant]
+        sample_values: ["d4e5f6a7-b8c9-0123-def0-123456789abc"]
+        is_sensitive: false
+        is_filter_required: true
+
+      - column_name: user_id
+        data_type: uuid
+        description: Foreign key to the user who received this notification.
+        synonyms: [recipient, recipient_id, target_user]
+        sample_values: ["a1b2c3d4-e5f6-7890-abcd-ef1234567890"]
+        is_sensitive: false
+        is_filter_required: false
+
+      - column_name: channel
+        data_type: text
+        description: Delivery channel for the notification.
+        synonyms: [type, delivery method, medium, notification type]
+        sample_values: [email, push, in_app]
+        is_sensitive: false
+        is_filter_required: false
+
+      - column_name: status
+        data_type: text
+        description: Current delivery status of the notification.
+        synonyms: [state, delivery status, sent status]
+        sample_values: [sent, delivered, failed, pending]
+        is_sensitive: false
+        is_filter_required: false
+
+      - column_name: sent_at
+        data_type: timestamptz
+        description: Timestamp when the notification was sent (null if not yet sent).
+        synonyms: [send time, delivery time, sent date]
+        sample_values: ["2025-04-01T10:00:00Z"]
+        is_sensitive: false
+        is_filter_required: false
+
+      - column_name: opened_at
+        data_type: timestamptz
+        description: Timestamp when the user first opened the notification (null if unopened).
+        synonyms: [read at, viewed at, opened date]
+        sample_values: ["2025-04-01T12:30:00Z"]
+        is_sensitive: false
+        is_filter_required: false
+
+      - column_name: created_at
+        data_type: timestamptz
+        description: Timestamp when the notification record was created.
+        synonyms: [created date, notification date]
+        sample_values: ["2025-04-01T09:55:00Z"]
+        is_sensitive: false
+        is_filter_required: false

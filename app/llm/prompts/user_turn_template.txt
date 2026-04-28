@@ -1,0 +1,17 @@
+## Schema context
+
+{schema_context}
+
+## Examples
+
+{examples_context}
+
+## Current context
+
+- UTC time: {now_iso}
+- Warehouse dialect: {warehouse_dialect}
+- Tenant: (use parameter :tenant_id — do not inline the value)
+
+## User question
+
+{user_question}

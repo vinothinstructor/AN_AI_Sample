@@ -1,0 +1,14 @@
+{
+  "color": ["#5470c6", "#91cc75", "#fac858", "#ee6666", "#73c0de", "#3ba272", "#fc8452", "#9a60b4"],
+  "textStyle": {"fontFamily": "var(--ai-chart-font)"},
+  "animation": false,
+  "grid": {"containLabel": true, "left": "3%", "right": "4%", "bottom": "3%", "top": "10%"},
+  "title": {
+    "text": "Total Revenue",
+    "textStyle": {"fontSize": 16, "fontWeight": "normal"},
+    "subtext": "42,500",
+    "subtextStyle": {"fontSize": 42, "fontWeight": "bold", "color": "#333"},
+    "left": "center",
+    "top": "center"
+  }
+}

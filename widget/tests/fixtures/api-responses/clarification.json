@@ -1,0 +1,21 @@
+{
+  "type": "clarification",
+  "data": null,
+  "chart_spec": null,
+  "chart_type": null,
+  "summary": null,
+  "assumptions": [],
+  "sql": null,
+  "content": "Could you clarify which time period you're interested in? For example, last 7 days, last 30 days, or a specific date range?",
+  "request_id": "req-clarify-001",
+  "model_used": "gpt-4o",
+  "timings": {
+    "retrieval_ms": 35,
+    "llm_sql_ms": 720,
+    "sql_execution_ms": null,
+    "llm_chart_ms": null,
+    "chart_build_ms": null,
+    "total_ms": 755
+  },
+  "notes": []
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Chat Widget — Demo</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      padding: 40px;
+      background: #f5f5f5;
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    h1 { color: #1a1a2e; }
+
+    .widget-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    ai-analytics-chat {
+      width: 480px;
+      height: 700px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <h1>AI Chat Widget Demo</h1>
+    <p>Connect to <code>http://localhost:8000</code> (or run the mock server).</p>
+    <p>
+      <strong>Mock token hints:</strong><br>
+      <code>401-trigger</code> → triggers auth expired<br>
+      <code>500-trigger</code> → triggers server error<br>
+      anything else → normal responses
+    </p>
+  </div>
+
+  <div class="widget-wrap">
+    <span class="label">Light Theme</span>
+    <ai-analytics-chat
+      api-url="http://localhost:8001"
+      auth-token="demo-token"
+      theme="light"
+      dismissible
+      suggestions='["How many users registered last month?","Top 10 active users","Notifications by type this week","Revenue by region bar chart"]'>
+    </ai-analytics-chat>
+  </div>
+
+  <div class="widget-wrap">
+    <span class="label">Dark Theme</span>
+    <ai-analytics-chat
+      api-url="http://localhost:8001"
+      auth-token="demo-token"
+      theme="dark"
+      suggestions='["Show me a table of users","Total count of records","Revenue comparison by region"]'>
+    </ai-analytics-chat>
+  </div>
+
+  <script src="/ai-chat-widget.umd.js"></script>
+</body>
+</html>

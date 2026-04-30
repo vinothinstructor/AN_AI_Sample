@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics AI — Analytics Platform</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      color: #1e293b;
+      background: #f8fafc;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* ── Header ─────────────────────────────────── */
+    .site-header {
+      background: #dbeafe;
+      border-bottom: 2px solid #93c5fd;
+      padding: 0 32px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .site-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .site-logo-icon {
+      width: 34px;
+      height: 34px;
+      background: #2563eb;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .site-logo-text {
+      font-weight: 700;
+      font-size: 16px;
+      color: #1e40af;
+    }
+
+    .site-logo-text span { color: #2563eb; }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    nav a {
+      padding: 6px 18px;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 14px;
+      color: #1e40af;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    nav a:hover { background: #bfdbfe; }
+    nav a.active { background: #2563eb; color: white; }
+
+    .user-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #2563eb;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* ── Main ───────────────────────────────────── */
+    main {
+      flex: 1;
+      padding: 60px 32px;
+      max-width: 800px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .welcome-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    .welcome-sub {
+      font-size: 16px;
+      color: #64748b;
+      line-height: 1.7;
+      max-width: 560px;
+    }
+
+    .welcome-badge {
+      display: inline-block;
+      margin-top: 24px;
+      background: #dbeafe;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    /* ── Footer ─────────────────────────────────── */
+    footer {
+      background: #dbeafe;
+      border-top: 2px solid #93c5fd;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    footer p { font-size: 12px; color: #2563eb; }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-logo" onclick="navigate('home')">
+      <div class="site-logo-icon">AA</div>
+      <span class="site-logo-text">Analytics<span>AI</span></span>
+    </div>
+    <nav>
+      <a id="nav-home" class="active" onclick="navigate('home')">Home</a>
+      <a id="nav-studies"              onclick="navigate('studies')">Studies</a>
+    </nav>
+    <div class="user-badge" title="Dr. Vinoth">DV</div>
+  </header>
+
+  <main>
+
+    <div id="page-home" class="page active">
+      <div class="welcome-title">Welcome to Analytics AI</div>
+      <div class="welcome-sub">
+        Your centralised platform for clinical trial analytics. Monitor patient enrollment,
+        track study progress, and explore trial data — all in one place.
+      </div>
+      <div class="welcome-badge">💬 Use the chat icon at the bottom-right to ask questions about your data.</div>
+    </div>
+
+    <div id="page-studies" class="page">
+      <div class="welcome-title">Studies</div>
+      <div class="welcome-sub">
+        Browse and manage all active and completed clinical trials. Select a study
+        to view enrollment progress, adverse events, and protocol milestones.
+      </div>
+      <div class="welcome-badge">💬 Ask Analytics AI about any study using the chat icon.</div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>© 2024 Analytics AI Platform</p>
+    <p>v1.0.0 · Powered by Analytics AI</p>
+  </footer>
+
+  <!-- Floating chat widget -->
+  <ai-analytics-chat
+    id="chat-widget"
+    api-url="http://localhost:8000"
+    auth-token="YOUR_JWT_TOKEN_HERE"
+    theme="auto"
+    integration-view="chat-view"
+    suggestions='["How many patients enrolled this month?", "Show adverse events by treatment arm", "Enrollment trend for ONCX-2024-01", "Which study is behind schedule?"]'
+    placeholder="Ask about your trial data...">
+  </ai-analytics-chat>
+
+  <script src="/ai-chat-widget.explain.min.js"></script>
+
+  <script>
+    function navigate(page) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+      document.getElementById('page-' + page).classList.add('active');
+      document.getElementById('nav-' + page).classList.add('active');
+    }
+
+    const widget = document.getElementById('chat-widget');
+    widget.addEventListener('auth-expired', () => widget.setAttribute('auth-token', 'NEW_JWT_TOKEN'));
+    widget.addEventListener('query-sent', (e) => console.log('User asked:', e.detail.prompt));
+  </script>
+
+</body>
+</html>

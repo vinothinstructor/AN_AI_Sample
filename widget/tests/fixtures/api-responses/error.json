@@ -1,0 +1,21 @@
+{
+  "type": "error",
+  "data": null,
+  "chart_spec": null,
+  "chart_type": null,
+  "summary": null,
+  "assumptions": [],
+  "sql": null,
+  "content": "I couldn't find a way to answer your question with the available data.",
+  "request_id": "req-error-001",
+  "model_used": "gpt-4o",
+  "timings": {
+    "retrieval_ms": 42,
+    "llm_sql_ms": 890,
+    "sql_execution_ms": null,
+    "llm_chart_ms": null,
+    "chart_build_ms": null,
+    "total_ms": 932
+  },
+  "notes": []
+}

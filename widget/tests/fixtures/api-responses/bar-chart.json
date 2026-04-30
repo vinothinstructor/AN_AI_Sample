@@ -1,0 +1,41 @@
+{
+  "type": "data",
+  "data": {
+    "columns": [
+      {"name": "region", "type": "string"},
+      {"name": "revenue", "type": "number"}
+    ],
+    "rows": [
+      {"region": "North", "revenue": 125000},
+      {"region": "South", "revenue": 89000},
+      {"region": "East", "revenue": 210000},
+      {"region": "West", "revenue": 176000}
+    ],
+    "row_count": 4,
+    "truncated": false,
+    "execution_ms": 62
+  },
+  "chart_spec": {
+    "title": {"text": "Revenue by Region"},
+    "xAxis": {"type": "category", "data": ["North", "South", "East", "West"]},
+    "yAxis": {"type": "value"},
+    "series": [{"type": "bar", "data": [125000, 89000, 210000, 176000]}],
+    "tooltip": {"trigger": "axis"}
+  },
+  "chart_type": "bar",
+  "summary": "East region leads with $210,000 in revenue, followed by West at $176,000.",
+  "assumptions": ["Revenue in USD"],
+  "sql": "SELECT region, SUM(revenue) AS revenue FROM sales GROUP BY region ORDER BY revenue DESC",
+  "content": null,
+  "request_id": "req-bar-001",
+  "model_used": "gpt-4o",
+  "timings": {
+    "retrieval_ms": 52,
+    "llm_sql_ms": 1120,
+    "sql_execution_ms": 62,
+    "llm_chart_ms": 640,
+    "chart_build_ms": 3,
+    "total_ms": 1877
+  },
+  "notes": ["Data aggregated across all product lines"]
+}

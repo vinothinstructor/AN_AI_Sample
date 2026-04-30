@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Chat Widget — Explain Mode Demo</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      padding: 40px;
+      background: #f5f5f5;
+    }
+
+    h1 { color: #1a1a2e; }
+
+    ai-analytics-chat {
+      width: 820px;
+      height: 700px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <h1>AI Chat Widget — Explain Mode Demo</h1>
+  <p>Toggle the <strong>Explain</strong> switch in the header to see the API response inspector.</p>
+
+  <ai-analytics-chat
+    api-url="http://localhost:8001"
+    auth-token="demo-token"
+    theme="light"
+    dismissible
+    suggestions='["Revenue by region","Total users count","Show a table of recent signups"]'>
+  </ai-analytics-chat>
+
+  <script src="/ai-chat-widget.explain.umd.js"></script>
+</body>
+</html>

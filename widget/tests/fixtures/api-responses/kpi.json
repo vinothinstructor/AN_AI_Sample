@@ -1,0 +1,32 @@
+{
+  "type": "data",
+  "data": {
+    "columns": [{"name": "total_users", "type": "integer"}],
+    "rows": [{"total_users": 42153}],
+    "row_count": 1,
+    "truncated": false,
+    "execution_ms": 45
+  },
+  "chart_spec": {
+    "_aiChartType": "kpi",
+    "title": {"text": "Total Users"},
+    "value": 42153,
+    "label": "total_users"
+  },
+  "chart_type": "kpi",
+  "summary": "There are 42,153 total users.",
+  "assumptions": [],
+  "sql": "SELECT COUNT(*) AS total_users FROM users",
+  "content": null,
+  "request_id": "req-kpi-001",
+  "model_used": "gpt-4o",
+  "timings": {
+    "retrieval_ms": 45,
+    "llm_sql_ms": 980,
+    "sql_execution_ms": 45,
+    "llm_chart_ms": 320,
+    "chart_build_ms": 2,
+    "total_ms": 1392
+  },
+  "notes": []
+}

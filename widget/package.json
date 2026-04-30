@@ -1,0 +1,49 @@
+{
+  "name": "ai-analytics-chat-widget",
+  "version": "1.0.0",
+  "description": "Framework-agnostic AI analytics chat Web Component",
+  "main": "dist/ai-chat-widget.umd.js",
+  "module": "dist/ai-chat-widget.esm.js",
+  "types": "dist/types/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "webpack serve --config webpack.demo.config.js --mode development",
+    "dev:explain": "WIDGET_EXPLAIN_MODE=true webpack serve --config webpack.demo.config.js --mode development",
+    "build:umd": "webpack --env target=umd --mode production",
+    "build:esm": "webpack --env target=esm --mode production",
+    "build:min": "webpack --env target=min --env explainMode=false --mode production",
+    "build:explain": "webpack --env target=min --env explainMode=true --mode production",
+    "build": "pnpm run build:umd && pnpm run build:esm && pnpm run build:min && pnpm run build:explain",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "lint": "eslint . --ext .ts && prettier --check 'src/**/*.ts'",
+    "lint:fix": "eslint . --ext .ts --fix && prettier --write 'src/**/*.ts'",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lit": "^3.1.0",
+    "echarts": "^5.5.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "webpack": "^5.90.0",
+    "webpack-cli": "^5.1.0",
+    "webpack-dev-server": "^5.0.0",
+    "ts-loader": "^9.5.0",
+    "terser-webpack-plugin": "^5.3.0",
+    "@types/node": "^20.0.0",
+    "vitest": "^1.4.0",
+    "@open-wc/testing": "^4.0.0",
+    "@playwright/test": "^1.42.0",
+    "jsdom": "^24.0.0",
+    "eslint": "^8.57.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "prettier": "^3.2.0",
+    "@axe-core/playwright": "^4.8.0",
+    "happy-dom": "^13.0.0"
+  }
+}
